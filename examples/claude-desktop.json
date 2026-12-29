@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "aksa": {
+      "command": "node",
+      "args": ["/path/to/aksa-mcp-server/dist/stdio.js"],
+      "env": {
+        "AKSA_MCP_URL": "https://aksaspace.com/api/mcp",
+        "AKSA_MCP_TOKEN": "aksa_pat_YOUR_KEY"
+      }
+    }
+  }
+}

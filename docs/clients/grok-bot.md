@@ -1,6 +1,6 @@
 # Grok Bot Setup Guide
 
-Configure Grok Bot to connect to Aksa's Streamable HTTP MCP endpoint.
+Configure Grok Bot to connect to Aksa using `npx @aksa-official/aksa-mcp-server` (stdio bridge) or the Streamable HTTP MCP endpoint.
 
 ## Steps
 

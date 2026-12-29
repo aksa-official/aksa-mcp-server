@@ -1,6 +1,6 @@
 # ChatGPT Setup Guide
 
-Connect ChatGPT to Aksa via Streamable HTTP MCP.
+Connect ChatGPT to Aksa via Streamable HTTP MCP (or run the local stdio bridge with `npx @aksa-official/aksa-mcp-server` for compatible MCP hosts).
 
 ## Steps
 

@@ -8,8 +8,9 @@
 
 Official Model Context Protocol (MCP) server for [Aksa](https://aksaspace.com). Connect **ChatGPT**, **Claude**, **Grok Bot**, **Instinct**, **Cursor**, and any MCP-compatible client to your Aksa profile, notifications, rooms, actions, and mini-apps.
 
+- **Package:** `npx -y @aksa-official/aksa-mcp-server` (Node.js >= 20.0.0)
 - **Remote MCP URL:** `https://aksaspace.com/api/mcp`
-- **Transport:** Streamable HTTP (or local stdio bridge via `src/stdio.ts`)
+- **Transport:** Stdio bridge (`npx @aksa-official/aksa-mcp-server`) or Streamable HTTP
 - **Authentication:** OAuth 2.1 with PKCE or Personal Access Key (`aksa_pat_...`)
 - **Documentation:** [docs/](docs/architecture.md) · [aksaspace.com/docs](https://aksaspace.com/docs)
 

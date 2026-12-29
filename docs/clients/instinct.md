@@ -1,6 +1,6 @@
 # Instinct Setup Guide
 
-Connect Instinct to Aksa using Streamable HTTP MCP.
+Connect Instinct to Aksa using `npx @aksa-official/aksa-mcp-server` (stdio bridge) or Streamable HTTP MCP.
 
 ## Steps
 

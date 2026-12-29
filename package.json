@@ -30,7 +30,8 @@
     "claude",
     "cursor",
     "chatgpt",
-    "codex"
+    "grok-bot",
+    "instinct"
   ],
   "homepage": "https://aksaspace.com/docs",
   "repository": {

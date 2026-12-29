@@ -73,9 +73,43 @@ export function validateToolArgs(
       if (typeof value !== "boolean") {
         issues.push({ path: key, message: `Expected boolean for "${key}".` });
       }
+    } else if (expectedType === "object") {
+      if (typeof value !== "object" || value === null || Array.isArray(value)) {
+        issues.push({ path: key, message: `Expected object for "${key}".` });
+      }
     } else if (expectedType === "array") {
       if (!Array.isArray(value)) {
         issues.push({ path: key, message: `Expected array for "${key}".` });
+        continue;
+      }
+      if (typeof rule.maxItems === "number" && value.length > rule.maxItems) {
+        issues.push({ path: key, message: `"${key}" must contain at most ${rule.maxItems} items.` });
+      }
+      if (rule.items && typeof rule.items === "object" && !Array.isArray(rule.items)) {
+        const itemRule = rule.items as Record<string, unknown>;
+        if (typeof itemRule.type === "string") {
+          for (let i = 0; i < value.length; i++) {
+            const item = value[i];
+            let validItem = true;
+            if (itemRule.type === "string") {
+              validItem = typeof item === "string";
+            } else if (itemRule.type === "number") {
+              validItem = typeof item === "number" && Number.isFinite(item);
+            } else if (itemRule.type === "integer") {
+              validItem = typeof item === "number" && Number.isInteger(item);
+            } else if (itemRule.type === "boolean") {
+              validItem = typeof item === "boolean";
+            } else if (itemRule.type === "object") {
+              validItem = typeof item === "object" && item !== null && !Array.isArray(item);
+            }
+            if (!validItem) {
+              issues.push({
+                path: `${key}[${i}]`,
+                message: `Expected ${itemRule.type} at "${key}[${i}]".`,
+              });
+            }
+          }
+        }
       }
     }
 

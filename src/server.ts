@@ -4,7 +4,7 @@
 
 import { AksaMcpClient, type JsonRpcRequest, type JsonRpcResponse } from "./client.js";
 import type { ConfigOverrides } from "./config.js";
-import { AksaMcpError } from "./errors.js";
+import { AksaMcpError, createAksaError } from "./errors.js";
 import { getPrompt, listPrompts } from "./prompts.js";
 import { listResources, readResource } from "./resources.js";
 import { ALL_TOOLS, executeTool, toMcpToolDescriptor } from "./tools/index.js";
@@ -42,6 +42,10 @@ export class AksaMcpServer {
             },
           };
 
+        case "notifications/initialized":
+        case "notifications/cancelled":
+          return { jsonrpc: "2.0", id, result: {} };
+
         case "ping":
           return { jsonrpc: "2.0", id, result: {} };
 
@@ -56,12 +60,27 @@ export class AksaMcpServer {
 
         case "tools/call": {
           const params = request.params ?? {};
-          const name = typeof params.name === "string" ? params.name : "";
-          const args =
-            params.arguments && typeof params.arguments === "object"
-              ? (params.arguments as Record<string, unknown>)
-              : {};
-          const result = await executeTool(this.client, name, args);
+          if (typeof params.name !== "string" || params.name.trim().length === 0) {
+            throw createAksaError(
+              "VALIDATION_ERROR",
+              'Missing required string parameter "name" for tools/call.',
+              { statusCode: 400 },
+            );
+          }
+          if (
+            params.arguments !== undefined &&
+            (typeof params.arguments !== "object" ||
+              params.arguments === null ||
+              Array.isArray(params.arguments))
+          ) {
+            throw createAksaError(
+              "VALIDATION_ERROR",
+              'Parameter "arguments" for tools/call must be a JSON object.',
+              { statusCode: 400 },
+            );
+          }
+          const args = (params.arguments as Record<string, unknown> | undefined) ?? {};
+          const result = await executeTool(this.client, params.name, args);
           return { jsonrpc: "2.0", id, result };
         }
 
@@ -90,9 +109,10 @@ export class AksaMcpServer {
 
         case "prompts/get": {
           const name = typeof request.params?.name === "string" ? request.params.name : "";
+          const rawArgs = request.params?.arguments;
           const args =
-            request.params?.arguments && typeof request.params.arguments === "object"
-              ? (request.params.arguments as Record<string, string>)
+            rawArgs && typeof rawArgs === "object" && !Array.isArray(rawArgs)
+              ? (rawArgs as Record<string, string>)
               : {};
           return {
             jsonrpc: "2.0",
@@ -117,7 +137,7 @@ export class AksaMcpServer {
           jsonrpc: "2.0",
           id,
           error: {
-            code: -32000,
+            code: error.code === "VALIDATION_ERROR" ? -32602 : -32000,
             message: error.message,
             data: error.toJSON(),
           },

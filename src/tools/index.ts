@@ -5,6 +5,8 @@
 
 import type { AksaMcpClient } from "../client.js";
 import { createAksaError } from "../errors.js";
+import { stripUnsafeKeys } from "../sanitize.js";
+import { validateToolArgs } from "../validator.js";
 import { actionTools } from "./actions.js";
 import { discoverTools } from "./discover.js";
 import { miniAppTools } from "./mini-apps.js";
@@ -81,5 +83,16 @@ export async function executeTool(
     );
   }
 
-  return client.callTool(name, args);
+  const validation = validateToolArgs(tool.inputSchema, args);
+  if (!validation.valid) {
+    const summary = validation.issues.map((i) => `${i.path}: ${i.message}`).join("; ");
+    throw createAksaError(
+      "VALIDATION_ERROR",
+      `Invalid arguments for tool "${name}": ${summary}`,
+      { statusCode: 400 },
+    );
+  }
+
+  const safeArgs = stripUnsafeKeys(args);
+  return client.callTool(name, safeArgs);
 }

@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "aksa": {
+      "command": "npx",
+      "args": ["-y", "@aksa-official/aksa-mcp-server"],
+      "env": {
+        "AKSA_MCP_URL": "https://aksaspace.com/api/mcp",
+        "AKSA_MCP_TOKEN": "aksa_pat_REPLACE_WITH_YOUR_KEY"
+      }
+    }
+  }
+}

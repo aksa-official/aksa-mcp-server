@@ -1,10 +1,16 @@
 node_modules
 dist
 .git
+.github
+.gitignore
+.dockerignore
 .env
 .env.*
 !.env.example
 *.log
+*.md
+!LICENSE
+deploy
 tests
 docs
 examples

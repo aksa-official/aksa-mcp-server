@@ -6,3 +6,6 @@ export { formatNotificationsMarkdown, type NotificationItem } from "./notificati
 export { formatRoomsMarkdown, type RoomSummary } from "./rooms.js";
 export { formatActionsMarkdown, type ActionSummary } from "./actions.js";
 export { formatUnreadCountsMarkdown, type UnreadCounts } from "./unread.js";
+export { formatDiscoverMarkdown, type DiscoverItem } from "./discover.js";
+export { formatPostsMarkdown, type PostItem } from "./posts.js";
+export { formatProfileMarkdown, type ProfileSummary } from "./profile.js";

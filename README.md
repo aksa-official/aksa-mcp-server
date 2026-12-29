@@ -65,6 +65,44 @@ Create or update `.cursor/mcp.json`:
 
 Add `https://aksaspace.com/api/mcp` in the client's MCP settings using OAuth 2.1 or a Personal Access Key (`aksa_pat_...`) in the `Authorization: Bearer` header. See [examples/grok-bot.json](examples/grok-bot.json) and [examples/instinct.json](examples/instinct.json).
 
+### Local Stdio Bridge (`npx` & Docker)
+
+If your MCP client requires a local stdio process instead of Streamable HTTP, run the bridge with `npx` or Docker:
+
+```bash
+# npx (Node.js >= 20.0.0)
+AKSA_MCP_TOKEN="aksa_pat_YOUR_KEY" npx -y @aksa-official/aksa-mcp-server
+
+# Docker
+docker build -t aksa-mcp-server .
+docker run --rm -i -e AKSA_MCP_TOKEN="aksa_pat_YOUR_KEY" aksa-mcp-server
+```
+
+#### CLI Options
+
+| Flag | Description | Default |
+|---|---|---|
+| `-t, --transport <mode>` | Transport mode: `stdio` or `http` | `stdio` |
+| `--base-url <url>` | Override `AKSA_MCP_URL` endpoint | `https://aksaspace.com/api/mcp` |
+| `--timeout <ms>` | Request timeout in milliseconds | `30000` |
+| `--verbose` | Enable debug logging (secrets redacted) | `false` |
+| `-h, --help` | Show help message and exit | — |
+| `-v, --version` | Print version and exit | — |
+
+See [docs/cli-reference.md](docs/cli-reference.md) for full CLI usage.
+
+#### Environment Variables
+
+| Variable | Description | Default |
+|---|---|---|
+| `AKSA_MCP_URL` | Remote Streamable HTTP MCP endpoint | `https://aksaspace.com/api/mcp` |
+| `AKSA_MCP_TOKEN` | Personal Access Key (`aksa_pat_...`) or OAuth 2.1 access token | — |
+| `AKSA_MCP_TIMEOUT_MS` | Per-request timeout in milliseconds | `30000` |
+| `AKSA_MCP_MAX_RETRIES` | Maximum retry attempts for transient failures | `2` |
+| `AKSA_MCP_RETRY_BASE_DELAY_MS` | Base delay in milliseconds for exponential backoff | `250` |
+
+See [examples/env.example](examples/env.example) for a starter template.
+
 ---
 
 ## Tools by Domain

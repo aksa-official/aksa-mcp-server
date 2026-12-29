@@ -7,14 +7,21 @@
  */
 
 export * from "./annotations.js";
+export * from "./cli.js";
 export * from "./client.js";
 export * from "./config.js";
 export * from "./errors.js";
+export * from "./formatters/index.js";
+export * from "./health.js";
+export * from "./logger.js";
 export * from "./pagination.js";
 export * from "./prompts.js";
+export * from "./rate-limiter.js";
 export * from "./resources.js";
+export * from "./sanitize.js";
 export * from "./server.js";
 export * from "./tools/index.js";
+export * from "./validator.js";
 
 import { AksaMcpClient, type JsonRpcRequest } from "./client.js";
 import { DEFAULT_AKSA_MCP_URL, loadConfig } from "./config.js";

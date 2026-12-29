@@ -1,0 +1,10 @@
+services:
+  aksa-mcp-server:
+    build:
+      context: ..
+      dockerfile: Dockerfile
+    environment:
+      AKSA_MCP_URL: ${AKSA_MCP_URL:-https://aksaspace.com/api/mcp}
+      AKSA_MCP_TOKEN: ${AKSA_MCP_TOKEN}
+      AKSA_MCP_TIMEOUT_MS: "15000"
+    command: ["node", "dist/stdio.js", "--verbose"]

@@ -1,78 +1,44 @@
 #!/usr/bin/env node
 /**
- * Aksa MCP Server — Public TypeScript starter entrypoint.
+ * Aksa MCP Server — Public TypeScript entrypoint.
  *
  * Remote Streamable HTTP endpoint: https://aksaspace.com/api/mcp
  * Documentation: https://aksaspace.com/docs
  */
 
-export const AKSA_MCP_URL = process.env.AKSA_MCP_URL ?? "https://aksaspace.com/api/mcp";
+export * from "./annotations.js";
+export * from "./client.js";
+export * from "./config.js";
+export * from "./errors.js";
+export * from "./pagination.js";
+export * from "./prompts.js";
+export * from "./resources.js";
+export * from "./server.js";
+export * from "./tools/index.js";
 
-export const AKSA_TOOL_DOMAINS = {
-  profile: 3,
-  notifications: 5,
-  rooms: 10,
-  discover: 3,
-  actions: 8,
-  share: 3,
-  posts: 2,
-  utility: 1,
-  miniApps: 7,
-} as const;
+import { AksaMcpClient, type JsonRpcRequest } from "./client.js";
+import { DEFAULT_AKSA_MCP_URL, loadConfig } from "./config.js";
+import { AKSA_TOTAL_TOOLS } from "./tools/index.js";
 
-export const AKSA_TOTAL_TOOLS = Object.values(AKSA_TOOL_DOMAINS).reduce(
-  (sum, count) => sum + count,
-  0,
-);
+export const AKSA_MCP_URL = process.env.AKSA_MCP_URL ?? DEFAULT_AKSA_MCP_URL;
 
-export interface JsonRpcRequest {
-  jsonrpc: "2.0";
-  id: number | string;
-  method: string;
-  params?: Record<string, unknown>;
-}
-
-/**
- * Send a JSON-RPC request to the remote Aksa MCP server using a Personal Access Key
- * or OAuth 2.1 access token.
- */
 export async function callAksaMcp(
   request: JsonRpcRequest,
   options: { token?: string; url?: string } = {},
 ): Promise<unknown> {
-  const token = options.token ?? process.env.AKSA_MCP_TOKEN;
-  const url = options.url ?? AKSA_MCP_URL;
-
-  if (!token) {
-    throw new Error(
-      "Missing AKSA_MCP_TOKEN. Set it to your Personal Access Key (aksa_pat_...) or OAuth token.",
-    );
-  }
-
-  const response = await fetch(url, {
-    method: "POST",
-    headers: {
-      Authorization: `Bearer ${token}`,
-      "Content-Type": "application/json",
-      Accept: "application/json",
-    },
-    body: JSON.stringify(request),
+  const client = new AksaMcpClient({
+    token: options.token,
+    mcpUrl: options.url,
   });
-
-  if (!response.ok) {
-    const body = await response.text();
-    throw new Error(`Aksa MCP request failed (${response.status}): ${body}`);
-  }
-
-  return response.json();
+  return client.send(request);
 }
 
 async function main(): Promise<void> {
-  const token = process.env.AKSA_MCP_TOKEN;
+  const config = loadConfig();
 
-  if (!token) {
-    console.log("Aksa MCP Server starter");
-    console.log(`Endpoint: ${AKSA_MCP_URL}`);
+  if (!config.token) {
+    console.log("Aksa MCP Server");
+    console.log(`Endpoint: ${config.mcpUrl}`);
     console.log(`Tools: ${AKSA_TOTAL_TOOLS} bounded notification-first tools across 9 domains`);
     console.log("Docs: https://aksaspace.com/docs");
     console.log("");
@@ -80,19 +46,22 @@ async function main(): Promise<void> {
     return;
   }
 
-  const result = await callAksaMcp(
-    {
-      jsonrpc: "2.0",
-      id: 1,
-      method: "tools/list",
-    },
-    { token },
-  );
-
+  const client = new AksaMcpClient({
+    mcpUrl: config.mcpUrl,
+    token: config.token,
+  });
+  const result = await client.listTools();
   console.log(JSON.stringify(result, null, 2));
 }
 
-main().catch((error: unknown) => {
-  console.error(error instanceof Error ? error.message : String(error));
-  process.exit(1);
-});
+const isMainModule =
+  typeof process !== "undefined" &&
+  process.argv[1] !== undefined &&
+  (process.argv[1].endsWith("/dist/index.js") || process.argv[1].endsWith("\\dist\\index.js"));
+
+if (isMainModule) {
+  main().catch((error: unknown) => {
+    console.error(error instanceof Error ? error.message : String(error));
+    process.exit(1);
+  });
+}

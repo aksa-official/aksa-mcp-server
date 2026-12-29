@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "aksa": {
+      "url": "https://aksaspace.com/api/mcp",
+      "transport": "streamable-http",
+      "headers": {
+        "Authorization": "Bearer aksa_pat_REPLACE_WITH_YOUR_KEY"
+      }
+    }
+  }
+}

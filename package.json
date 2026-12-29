@@ -1,0 +1,45 @@
+{
+  "name": "@aksa-official/aksa-mcp-server",
+  "version": "0.1.0",
+  "description": "Official public TypeScript starter for the Aksa Model Context Protocol (MCP) server.",
+  "type": "module",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "bin": {
+    "aksa-mcp-server": "dist/index.js"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "start": "node dist/index.js",
+    "dev": "tsc -p tsconfig.json --watch"
+  },
+  "keywords": [
+    "aksa",
+    "mcp",
+    "model-context-protocol",
+    "ai-agent",
+    "claude",
+    "cursor",
+    "chatgpt",
+    "codex"
+  ],
+  "homepage": "https://aksaspace.com/docs",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/aksa-official/aksa-mcp-server.git"
+  },
+  "license": "MIT",
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "typescript": "^5.7.0"
+  }
+}

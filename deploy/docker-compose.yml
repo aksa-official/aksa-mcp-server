@@ -1,0 +1,13 @@
+services:
+  aksa-mcp-server:
+    build:
+      context: ..
+      dockerfile: Dockerfile
+    environment:
+      AKSA_MCP_URL: ${AKSA_MCP_URL:-https://aksaspace.com/api/mcp}
+      AKSA_MCP_TOKEN: ${AKSA_MCP_TOKEN}
+      AKSA_MCP_TIMEOUT_MS: ${AKSA_MCP_TIMEOUT_MS:-30000}
+    restart: unless-stopped
+    read_only: true
+    security_opt:
+      - no-new-privileges:true

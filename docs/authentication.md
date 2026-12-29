@@ -9,7 +9,7 @@ Discovery metadata is published at:
 - `https://aksaspace.com/.well-known/oauth-protected-resource`
 - `https://aksaspace.com/.well-known/oauth-authorization-server`
 
-Clients such as Claude Desktop and ChatGPT complete sign-in in the browser without storing long-lived keys.
+Clients such as ChatGPT and Claude complete sign-in in the browser without storing long-lived keys.
 
 ## 2. Personal Access Key (`aksa_pat_...`)
 

@@ -5,7 +5,7 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![Tools](https://img.shields.io/badge/Tools-42%20across%209%20domains-blueviolet)](#tools-by-domain-42)
 
-Official Model Context Protocol (MCP) server for [Aksa](https://aksaspace.com) — connect **Claude Desktop**, **Cursor**, **ChatGPT**, **Codex**, and any MCP-compatible client to your Aksa account, Actions, Rooms, Notifications, and Mini Apps.
+Official Model Context Protocol (MCP) server for [Aksa](https://aksaspace.com) — connect **ChatGPT**, **Claude**, **Grok Bot**, **Instinct**, **Cursor**, and any MCP-compatible client to your Aksa account, Actions, Rooms, Notifications, and Mini Apps.
 
 - **Remote MCP URL:** `https://aksaspace.com/api/mcp`
 - **Documentation:** [aksaspace.com/docs](https://aksaspace.com/docs)
@@ -15,7 +15,7 @@ Official Model Context Protocol (MCP) server for [Aksa](https://aksaspace.com) �
 
 ## Quickstart
 
-### Claude Desktop
+### Claude
 
 Add Aksa as a remote MCP server in **Settings → Connectors** (or via your MCP config):
 
@@ -61,22 +61,9 @@ ChatGPT discovers Aksa automatically via OAuth 2.1:
 2. Complete the OAuth consent prompt in your browser.
 3. No Personal Access Key is required.
 
-### Codex
+### Grok Bot & Instinct
 
-Using an environment variable:
-
-```bash
-export AKSA_MCP_TOKEN="aksa_pat_YOUR_KEY"
-codex mcp add aksa --url https://aksaspace.com/api/mcp --bearer-token-env-var AKSA_MCP_TOKEN
-```
-
-Or in `~/.codex/config.toml`:
-
-```toml
-[mcp_servers.aksa]
-url = "https://aksaspace.com/api/mcp"
-http_headers = { Authorization = "Bearer aksa_pat_YOUR_KEY" }
-```
+Connect **Grok Bot** or **Instinct** by adding `https://aksaspace.com/api/mcp` in the client's MCP settings, using OAuth 2.1 or a Personal Access Key (`aksa_pat_...`) in the `Authorization: Bearer` header.
 
 ### Getting a Personal Access Key
 

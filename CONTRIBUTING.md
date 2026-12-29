@@ -7,6 +7,7 @@ Thank you for contributing to `@aksa-official/aksa-mcp-server`.
 Requires Node.js >= 20.0.0.
 
 ```bash
+npm install
 npm run typecheck
 npm run build
 npm test
@@ -14,8 +15,14 @@ npm test
 
 ## Guidelines
 
-- Keep tool definitions strictly bounded (`limit` 1–50, default 20) and notification-first.
-- Do not add excluded tools (`leave_room`, `list_posts`, `get_mini_app_analytics`).
-- Never commit secrets, API keys, Personal Access Keys (`aksa_pat_...`), private emails, or internal IP addresses.
-- Keep commits atomic with clear Conventional Commit messages.
-- Ensure `npm run typecheck`, `npm run build`, and `npm test` all pass before opening a pull request.
+- **Bounded & notification-first.** Enforce `limit` (`1–50`, default `20`) and opaque `cursor` pagination on list tools. Check `get_unread_counts` before polling lists.
+- **Scoped tool surface.** Keep the registry aligned with the **31 default + 7 `mini_apps:dev` = 38 total** tool surface documented in [docs/scopes.md](docs/scopes.md).
+- **No secrets.** Never commit API keys, Personal Access Keys (`aksa_pat_...`), private emails, or internal IP addresses.
+- **Atomic commits.** Use clear Conventional Commit messages with one logical change per commit.
+- **Verify locally.** Ensure `npm run typecheck`, `npm run build`, and `npm test` pass before opening a pull request.
+
+## Further Reading
+
+- [Architecture](docs/architecture.md)
+- [Contributing Tools](docs/contributing-tools.md)
+- [Security Policy](SECURITY.md)

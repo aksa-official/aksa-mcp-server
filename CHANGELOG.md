@@ -5,12 +5,12 @@ All notable changes to `@aksa-official/aksa-mcp-server` are documented in this f
 ## [0.2.0] - 2026-12-29
 
 ### Added
-- Modular TypeScript architecture: `config`, `client`, `errors`, `pagination`, `annotations`.
-- Complete 9-domain tool registry covering all 42 bounded notification-first tools.
+- Modular TypeScript architecture: `config`, `client`, `errors`, `pagination`, `annotations`, `logger`, `rate-limiter`, `sanitize`, and `validator`.
+- Scoped tool registry exposing **31 default tools + 7 `mini_apps:dev` tools (38 total)**.
 - Native MCP resources (`aksa://docs/...`) and workflow prompts.
 - JSON-RPC 2.0 request dispatcher (`src/server.ts`) and stdio transport (`src/stdio.ts`).
-- `Dockerfile`, `.dockerignore`, `.env.example`, `CONTRIBUTING.md`, `SECURITY.md`, `CHANGELOG.md`.
-- Client configuration examples under `examples/` and reference documentation under `docs/`.
+- Client configuration guides and examples for **ChatGPT**, **Claude**, **Grok Bot**, **Instinct**, and **Cursor**.
+- `Dockerfile`, `.dockerignore`, `.env.example`, `CONTRIBUTING.md`, `SECURITY.md`, and `CHANGELOG.md`.
 - Unit test suite under `tests/` using Node's built-in test runner.
 
 ## [0.1.0] - 2026-12-29

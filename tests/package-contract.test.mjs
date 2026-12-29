@@ -28,3 +28,15 @@ test('package distribution contract', async (t) => {
     assert.ok(pkg.files.includes('LICENSE'));
   });
 });
+
+test("package.json defines ESM exports map and verify/prepublishOnly scripts", () => {
+  const pkg = JSON.parse(readFileSync("package.json", "utf8"));
+  assert.ok(pkg.exports && typeof pkg.exports === "object", "exports map missing");
+  assert.equal(pkg.exports["."]?.import, "./dist/index.js");
+  assert.equal(pkg.exports["."]?.types, "./dist/index.d.ts");
+  assert.equal(pkg.exports["./stdio"]?.import, "./dist/stdio.js");
+  assert.equal(pkg.exports["./server"]?.import, "./dist/server.js");
+  assert.equal(pkg.exports["./tools"]?.import, "./dist/tools/index.js");
+  assert.equal(typeof pkg.scripts?.verify, "string");
+  assert.equal(typeof pkg.scripts?.prepublishOnly, "string");
+});

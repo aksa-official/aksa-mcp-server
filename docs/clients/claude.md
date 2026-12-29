@@ -10,4 +10,4 @@ Connect Claude to the Aksa MCP server using a Personal Access Key (`aksa_pat_...
 
 ## Available Tools
 
-By default, your agent receives **31 notification-first tools**. Adding the `mini_apps:dev` scope unlocks **7 additional mini-app tools** (38 total).
+By default, your agent receives **35 notification-first tools**. Adding the `mini_apps:dev` scope unlocks **7 additional mini-app tools** (42 total).

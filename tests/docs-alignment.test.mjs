@@ -15,3 +15,18 @@ describe("client docs alignment", () => {
     }
   });
 });
+
+describe("tool count docs alignment", () => {
+  const files = ["README.md", "docs/scopes.md", "docs/tools-reference.md"];
+
+  it("reflects 35 default + 7 mini_apps:dev = 42 total tools without stale 31/38 counts", () => {
+    for (const file of files) {
+      const content = readFileSync(file, "utf8");
+      assert.match(content, /42/, `${file} should mention 42 total tools`);
+      assert.match(content, /35/, `${file} should mention 35 default tools`);
+      assert.match(content, /7/, `${file} should mention 7 mini_apps:dev tools`);
+      assert.equal(/\b31\s+default\b/i.test(content), false, `${file} mentions stale 31 default count`);
+      assert.equal(/\b38\b/.test(content), false, `${file} mentions stale 38 tool count`);
+    }
+  });
+});

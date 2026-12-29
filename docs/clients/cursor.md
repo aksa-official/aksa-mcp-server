@@ -10,4 +10,4 @@ Connect Cursor to Aksa MCP via `.cursor/mcp.json`.
 
 ## Tool Coverage
 
-31 default tools, plus 7 mini-app tools when `mini_apps:dev` is enabled (38 total).
+35 default tools, plus 7 mini-app tools when `mini_apps:dev` is enabled (42 total).

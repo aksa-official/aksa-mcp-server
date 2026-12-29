@@ -13,4 +13,4 @@ Reduce polling frequency and call `get_unread_counts` before listing rooms, noti
 Verify connectivity to `https://aksaspace.com/api/mcp` and consider increasing `AKSA_MCP_TIMEOUT_MS`.
 
 ## TOOL_NOT_FOUND
-Call `tools/list` to inspect the 38 supported tools (31 default + 7 behind `mini_apps:dev`).
+Call `tools/list` to inspect the 42 supported tools (35 default + 7 behind `mini_apps:dev`).

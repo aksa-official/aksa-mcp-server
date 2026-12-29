@@ -11,4 +11,4 @@ Connect Instinct to Aksa using Streamable HTTP MCP.
 
 ## Scope
 
-31 default tools are available; add `mini_apps:dev` for the 7 mini-app developer tools (38 total).
+35 default tools are available; add `mini_apps:dev` for the 7 mini-app developer tools (42 total).

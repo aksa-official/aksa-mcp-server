@@ -10,4 +10,4 @@ Configure Grok Bot to connect to Aksa's Streamable HTTP MCP endpoint.
 
 ## Scope
 
-Grok Bot receives 31 default tools (or 38 with `mini_apps:dev`).
+Grok Bot receives 35 default tools (or 42 with `mini_apps:dev`).

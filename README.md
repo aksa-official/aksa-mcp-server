@@ -2,7 +2,7 @@
 
 [![MCP](https://img.shields.io/badge/MCP-Streamable%20HTTP-blue)](https://modelcontextprotocol.io)
 [![OAuth 2.1](https://img.shields.io/badge/Auth-OAuth%202.1%20%2B%20PKCE-green)](docs/authentication.md)
-[![Tools](https://img.shields.io/badge/Tools-31%20default%20%2B%207%20mini__apps%3Adev%20%3D%2038-blueviolet)](#tools-by-domain)
+[![Tools](https://img.shields.io/badge/Tools-35%20default%20%2B%207%20mini__apps%3Adev%20%3D%2042-blueviolet)](#tools-by-domain)
 [![Node](https://img.shields.io/badge/Node-%3E%3D20.0.0-brightgreen)](CONTRIBUTING.md)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
@@ -69,25 +69,25 @@ Add `https://aksaspace.com/api/mcp` in the client's MCP settings using OAuth 2.1
 
 ## Tools by Domain
 
-Aksa MCP exposes **38 total tools** across two scope tiers: **31 default tools** for general-purpose agents, plus **7 developer tools** gated behind the `mini_apps:dev` scope. See [docs/scopes.md](docs/scopes.md) and [docs/tools-reference.md](docs/tools-reference.md).
+Aksa MCP exposes **42 total tools** across two scope tiers: **35 default tools** for general-purpose agents, plus **7 developer tools** gated behind the `mini_apps:dev` scope. See [docs/scopes.md](docs/scopes.md) and [docs/tools-reference.md](docs/tools-reference.md).
 
 | Domain | Scope | Count | Key Tools |
 |---|---|---|---|
 | **Profile** | Default | 3 | `get_me`, `get_profile`, `update_profile` |
 | **Notifications** | Default | 5 | `get_unread_counts`, `list_notifications`, `mark_notifications_read`, `get_notification_settings`, `update_notification_settings` |
-| **Rooms** | Default | 9 | `list_rooms`, `get_room`, `list_room_messages`, `send_room_message`, `join_room`, `archive_room`, `unarchive_room`, `list_archived_rooms`, `create_room` |
+| **Rooms** | Default | 10 | `list_rooms`, `get_room`, `list_room_messages`, `send_room_message`, `join_room`, `archive_room`, `unarchive_room`, `list_archived_rooms`, `create_room`, `search_rooms` |
 | **Discover & Search** | Default | 3 | `discover`, `search`, `get_follow_suggestions` |
-| **Actions & Habits** | Default | 7 | `list_actions`, `get_action`, `create_action`, `edit_action`, `archive_action`, `submit`, `get_action_progress` |
-| **Share** | Default | 2 | `get_invite_link`, `get_action_link` |
-| **Posts** | Default | 1 | `react_post` |
+| **Actions & Habits** | Default | 8 | `list_actions`, `get_action`, `create_action`, `edit_action`, `archive_action`, `submit`, `get_action_progress`, `get_action_about` |
+| **Share** | Default | 3 | `get_invite_link`, `get_action_link`, `get_share_link` |
+| **Posts** | Default | 2 | `comment_post`, `react_post` |
 | **Utility** | Default | 1 | `report_problem` |
 | **Mini Apps (Developer)** | `mini_apps:dev` | 7 | `list_my_mini_apps`, `get_mini_app`, `check_mini_app_live`, `create_mini_app`, `update_mini_app`, `upload_mini_app_bundle`, `submit_mini_app_for_review` |
 
 | Tier | Tools | Purpose |
 |---|---|---|
-| **Default** | **31** | Core profile, notifications, rooms, discover, actions, share, posts, and utility |
+| **Default** | **35** | Core profile, notifications, rooms, discover, actions, share, posts, and utility |
 | **`mini_apps:dev`** | **+7** | Mini-app creation, bundle upload, live checks, and review submission |
-| **Total** | **38** | Full Aksa MCP surface |
+| **Total** | **42** | Full Aksa MCP surface |
 
 ---
 

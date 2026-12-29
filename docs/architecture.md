@@ -19,4 +19,4 @@ Aksa MCP Server is organized into small, zero-runtime-dependency TypeScript modu
 
 ## Tool Surface
 
-See [Tool Scopes](scopes.md) and [Tools Reference](tools-reference.md) for the **31 default + 7 `mini_apps:dev` = 38 total** tool breakdown.
+See [Tool Scopes](scopes.md) and [Tools Reference](tools-reference.md) for the **35 default + 7 `mini_apps:dev` = 42 total** tool breakdown.

@@ -1,7 +1,7 @@
 # Frequently Asked Questions
 
 ## How many tools does Aksa MCP expose?
-38 tools in total: 31 default tools for every connected agent, plus 7 mini-app tools behind the `mini_apps:dev` scope.
+42 tools in total: 35 default tools for every connected agent, plus 7 mini-app tools behind the `mini_apps:dev` scope.
 
 ## Which clients are supported?
 ChatGPT, Claude, Grok Bot, Instinct, and Cursor.

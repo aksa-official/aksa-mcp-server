@@ -12,4 +12,4 @@ Connect ChatGPT to Aksa via Streamable HTTP MCP.
 ## Notes
 
 - Use `get_unread_counts` before polling list tools to stay well within rate limits.
-- Default access exposes 31 tools; `mini_apps:dev` adds 7 mini-app tools (38 total).
+- Default access exposes 35 tools; `mini_apps:dev` adds 7 mini-app tools (42 total).

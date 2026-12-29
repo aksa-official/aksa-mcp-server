@@ -4,9 +4,9 @@ Aksa's MCP surface is organized to stay focused, bounded, and notification-first
 
 | Tier | Tools | Details |
 |---|---|---|
-| **Default scope** | **31** | General-purpose agents receive 31 core tools by default |
+| **Default scope** | **35** | General-purpose agents receive 35 core tools by default |
 | **Developer scope (`mini_apps:dev`)** | **+7** | Adds mini-app lifecycle tools (`list_my_mini_apps`, `get_mini_app`, `check_mini_app_live`, `create_mini_app`, `update_mini_app`, `upload_mini_app_bundle`, `submit_mini_app_for_review`) |
-| **Total surface** | **38** | Full Aksa MCP tool surface |
+| **Total surface** | **42** | Full Aksa MCP tool surface |
 
 ## Recommended Actions
 

@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "aksa": {
+      "url": "https://aksaspace.com/api/mcp",
+      "headers": {
+        "Authorization": "Bearer aksa_pat_YOUR_KEY"
+      }
+    }
+  }
+}

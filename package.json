@@ -1,6 +1,6 @@
 {
   "name": "@aksa-official/aksa-mcp-server",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "Official public TypeScript SDK and stdio bridge for the Aksa Model Context Protocol (MCP) server.",
   "type": "module",
   "main": "dist/index.js",

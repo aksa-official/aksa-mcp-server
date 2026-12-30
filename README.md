@@ -1,5 +1,14 @@
 # Aksa MCP Server
 
+[![npm version](https://img.shields.io/npm/v/@aksa-official/aksa-mcp-server.svg)](https://www.npmjs.com/package/@aksa-official/aksa-mcp-server)
+[![CI](https://github.com/aksa-official/aksa-mcp-server/actions/workflows/ci.yml/badge.svg)](https://github.com/aksa-official/aksa-mcp-server/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+
+[![Add to Cursor](https://img.shields.io/badge/Add%20to-Cursor-000000?logo=cursor&logoColor=white)](cursor://anysphere.cursor-deeplink/mcp/install?name=aksa&config=eyJjb21tYW5kIjoibnB4IiwiYXJncyI6WyIteSIsIkBha3NhLW9mZmljaWFsL2Frc2EtbWNwLXNlcnZlciJdfQ==)
+[![Add to VS Code](https://img.shields.io/badge/Add%20to-VS%20Code-007ACC?logo=visualstudiocode&logoColor=white)](https://insiders.vscode.dev/redirect/mcp/install?name=aksa&config=%7B%22command%22%3A%22npx%22%2C%22args%22%3A%5B%22-y%22%2C%22%40aksa-official%2Faksa-mcp-server%22%5D%7D)
+[![Claude MCP](https://img.shields.io/badge/Works%20with-Claude%20%2F%20ChatGPT%20%2F%20Grok%20Bot%20%2F%20Instinct-111827)](docs/clients/claude.md)
+
+
 [![MCP](https://img.shields.io/badge/MCP-Streamable%20HTTP-blue)](https://modelcontextprotocol.io)
 [![OAuth 2.1](https://img.shields.io/badge/Auth-OAuth%202.1%20%2B%20PKCE-green)](docs/authentication.md)
 [![Tools](https://img.shields.io/badge/Tools-35%20default%20%2B%207%20mini__apps%3Adev%20%3D%2042-blueviolet)](#tools-by-domain)

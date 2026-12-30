@@ -2,8 +2,10 @@ import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 import {
   formatDiscoverMarkdown,
+  formatMiniAppsMarkdown,
   formatPostsMarkdown,
   formatProfileMarkdown,
+  formatShareLinksMarkdown,
 } from "../dist/formatters/index.js";
 
 describe("discover, posts, and profile formatters", () => {
@@ -68,5 +70,51 @@ describe("discover, posts, and profile formatters", () => {
     const truncated = formatProfileMarkdown({ username: "longbio", bio: long });
     assert.match(truncated, /…/);
     assert.ok(truncated.length < long.length);
+  });
+
+  it("formats mini apps (empty, valid, truncated)", () => {
+    assert.equal(formatMiniAppsMarkdown([]), "No mini apps found.");
+
+    const md = formatMiniAppsMarkdown([
+      {
+        id: "m1",
+        name: "Habit Timer",
+        slug: "habit-timer",
+        status: "approved",
+        version: "1.2.0",
+        live: true,
+        description: "Lightweight focus timer.",
+      },
+    ]);
+    assert.match(md, /## Mini Apps/);
+    assert.match(md, /\*\*Habit Timer\*\* \(habit-timer\) \[approved\] · v1\.2\.0 · live — `m1`/);
+    assert.match(md, /Lightweight focus timer\./);
+
+    const long = "d".repeat(200);
+    const truncated = formatMiniAppsMarkdown([{ id: "m2", name: "Long App", description: long }]);
+    assert.match(truncated, /…/);
+    assert.ok(truncated.length < long.length);
+  });
+
+  it("formats share links (empty, valid)", () => {
+    assert.equal(formatShareLinksMarkdown([]), "No share links found.");
+
+    const md = formatShareLinksMarkdown([
+      {
+        label: "Invite",
+        entityType: "room",
+        entityId: "r1",
+        expiresAt: "2027-01-15",
+        url: "https://aksa.app/invite/r1",
+      },
+      {
+        entityType: "action",
+        entityId: "a1",
+        url: "https://aksa.app/a/a1",
+      },
+    ]);
+    assert.match(md, /## Share Links/);
+    assert.match(md, /\*\*Invite\*\* \[room\] `r1` \(expires 2027-01-15\): https:\/\/aksa\.app\/invite\/r1/);
+    assert.match(md, /\*\*action\*\* `a1`: https:\/\/aksa\.app\/a\/a1/);
   });
 });

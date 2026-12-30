@@ -9,3 +9,5 @@ export { formatUnreadCountsMarkdown, type UnreadCounts } from "./unread.js";
 export { formatDiscoverMarkdown, type DiscoverItem } from "./discover.js";
 export { formatPostsMarkdown, type PostItem } from "./posts.js";
 export { formatProfileMarkdown, type ProfileSummary } from "./profile.js";
+export { formatMiniAppsMarkdown, type MiniAppSummary } from "./mini-apps.js";
+export { formatShareLinksMarkdown, type ShareLinkSummary } from "./share.js";

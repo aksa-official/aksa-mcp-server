@@ -1,0 +1,17 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.aksa-official/aksa-mcp-server",
+  "title": "Aksa MCP Server",
+  "description": "Official Aksa MCP server: 42 scope-gated tools for habits, rooms, notifications and Mini Apps.",
+  "version": "0.2.0",
+  "repository": {
+    "url": "https://github.com/aksa-official/aksa-mcp-server",
+    "source": "github"
+  },
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://aksaspace.com/api/mcp"
+    }
+  ]
+}

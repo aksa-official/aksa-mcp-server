@@ -259,11 +259,27 @@ describe("issues and the valid flag", () => {
 });
 
 describe("a key that exists only on Object.prototype", () => {
-  it("is accepted as a known property by the closed-object check, which uses `in`", () => {
-    // Current behaviour, and a real hole: `key in schema.properties` walks the prototype chain, so "toString" or
-    // "constructor" count as declared properties and slip past additionalProperties: false. Nothing ships that relies
-    // on it, and tightening it is a behaviour change, so it is pinned here rather than fixed.
+  it("is rejected by a closed object, because only the schema's own keys are declared", () => {
+    // `key in schema.properties` walked the prototype chain, so "toString" and "constructor" counted as declared and
+    // slipped past additionalProperties: false: a validation bypass for any caller that sends one.
     const s = schema({ properties: { a: { type: "string" } }, additionalProperties: false });
-    assert.equal(validateToolArgs(s, { a: "x", toString: "surprise" }).valid, true);
+    const result = validateToolArgs(s, { a: "x", toString: "surprise" });
+    assert.deepEqual(paths(result), ["toString"]);
+    assert.match(result.issues[0].message, /Unexpected property "toString"/);
+  });
+
+  it("tolerates a prototype-pollution name, because stripUnsafeKeys removes it right after validation", () => {
+    // tools/index.ts validates first and sanitises second, so rejecting these would turn a key that is stripped today
+    // into a failed call. The closed-object check skips exactly the three names the sanitiser drops.
+    const s = schema({ properties: { a: { type: "string" } }, additionalProperties: false });
+    for (const key of ["__proto__", "constructor", "prototype"]) {
+      const args = JSON.parse(`{"a":"x","${key}":"surprise"}`);
+      assert.equal(validateToolArgs(s, args).valid, true, key);
+    }
+  });
+
+  it("still accepts an own property whose name shadows nothing", () => {
+    const s = schema({ properties: { constructorId: { type: "string" } }, additionalProperties: false });
+    assert.equal(validateToolArgs(s, { constructorId: "c1" }).valid, true);
   });
 });

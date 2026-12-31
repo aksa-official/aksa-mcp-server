@@ -2,6 +2,7 @@
  * Lightweight JSON Schema validator for Aksa MCP tool arguments.
  */
 
+import { UNSAFE_KEYS } from "./sanitize.js";
 import type { JsonSchemaObject } from "./tools/types.js";
 
 export interface ValidationIssue {
@@ -32,7 +33,10 @@ export function validateToolArgs(
 
   if (schema.additionalProperties === false) {
     for (const key of Object.keys(args)) {
-      if (!(key in schema.properties)) {
+      // Own keys only: `key in properties` walks the prototype chain, so "toString" would count as declared and slip
+      // past a closed object. Prototype-pollution names are the exception: stripUnsafeKeys removes them right after
+      // validation, so rejecting them here would turn a stripped key into a failed call.
+      if (!Object.hasOwn(schema.properties, key) && !UNSAFE_KEYS.has(key)) {
         issues.push({ path: key, message: `Unexpected property "${key}".` });
       }
     }

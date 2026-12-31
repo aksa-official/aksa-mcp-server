@@ -4,7 +4,8 @@
 
 const CONTROL_CHARS_RE = /[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/g;
 const SAFE_ID_RE = /^[A-Za-z0-9._:-]{1,128}$/;
-const UNSAFE_KEYS = new Set(["__proto__", "constructor", "prototype"]);
+/** Keys stripUnsafeKeys removes. Shared with the validator, which must not reject what sanitising will drop. */
+export const UNSAFE_KEYS: ReadonlySet<string> = new Set(["__proto__", "constructor", "prototype"]);
 
 /** Strip ASCII control characters (preserving tabs/newlines) and trim. */
 export function sanitizeText(input: string, maxLength = 4000): string {

@@ -1,6 +1,9 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
+import { readFileSync } from "node:fs";
 import { AksaMcpServer, MCP_PROTOCOL_VERSION, SERVER_INFO } from "../dist/server.js";
+
+const pkg = JSON.parse(readFileSync(new URL("../package.json", import.meta.url), "utf8"));
 
 function createMockFetch() {
   const calls = [];
@@ -179,5 +182,11 @@ describe("AksaMcpServer", () => {
       method: "no/such/method",
     });
     assert.equal(unknown.error.code, -32601);
+  });
+});
+
+describe("server identity", () => {
+  it("reports the version the package publishes, never a second literal that can drift", () => {
+    assert.equal(SERVER_INFO.version, pkg.version);
   });
 });

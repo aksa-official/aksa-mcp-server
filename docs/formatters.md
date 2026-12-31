@@ -11,3 +11,5 @@ The `src/formatters/` directory provides concise Markdown formatters for read-on
 - `formatProfileMarkdown()` — renders user profiles with handle, truncated bio, and follower/following/action counts.
 - `formatMiniAppsMarkdown()` — renders developer Mini Apps with slug, status, version, live state, and truncated description.
 - `formatShareLinksMarkdown()` — renders shareable invite, action, and entity links with optional expiry.
+- `formatProblemReportMarkdown()` — renders `report_problem` submission receipts with category, status, timestamp, and truncated summary.
+- `formatHealthStatusMarkdown()` — renders `checkHealth()` status, HTTP code, latency, token state, endpoint, and optional error.

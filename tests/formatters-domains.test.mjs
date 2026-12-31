@@ -2,8 +2,10 @@ import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 import {
   formatDiscoverMarkdown,
+  formatHealthStatusMarkdown,
   formatMiniAppsMarkdown,
   formatPostsMarkdown,
+  formatProblemReportMarkdown,
   formatProfileMarkdown,
   formatShareLinksMarkdown,
 } from "../dist/formatters/index.js";
@@ -116,5 +118,54 @@ describe("discover, posts, and profile formatters", () => {
     assert.match(md, /## Share Links/);
     assert.match(md, /\*\*Invite\*\* \[room\] `r1` \(expires 2027-01-15\): https:\/\/aksa\.app\/invite\/r1/);
     assert.match(md, /\*\*action\*\* `a1`: https:\/\/aksa\.app\/a\/a1/);
+  });
+
+  it("formats problem reports (empty, valid, truncated)", () => {
+    assert.equal(formatProblemReportMarkdown(null), "No problem report submitted.");
+    assert.equal(formatProblemReportMarkdown(undefined), "No problem report submitted.");
+
+    const md = formatProblemReportMarkdown({
+      id: "pr_1",
+      category: "mcp",
+      status: "received",
+      submittedAt: "2026-12-31T03:00:00Z",
+      summary: "Timeout on large inbox fetch.",
+    });
+    assert.match(md, /## Problem Report/);
+    assert.match(md, /\*\*Report\*\* \[mcp\] · received \(2026-12-31T03:00:00Z\) — `pr_1`/);
+    assert.match(md, /Timeout on large inbox fetch\./);
+
+    const long = "e".repeat(200);
+    const truncated = formatProblemReportMarkdown({ id: "pr_2", summary: long });
+    assert.match(truncated, /…/);
+    assert.ok(truncated.length < long.length);
+  });
+
+  it("formats health status (empty, ok, error)", () => {
+    assert.equal(formatHealthStatusMarkdown(null), "No health check result available.");
+    assert.equal(formatHealthStatusMarkdown(undefined), "No health check result available.");
+
+    const okMd = formatHealthStatusMarkdown({
+      ok: true,
+      endpoint: "https://aksaspace.com/mcp",
+      hasToken: true,
+      latencyMs: 42,
+      statusCode: 200,
+      checkedAt: "2026-12-31T03:00:00Z",
+    });
+    assert.match(okMd, /## Health Status/);
+    assert.match(okMd, /\*\*ok\*\* · HTTP 200 · 42 ms · token configured/);
+    assert.match(okMd, /Endpoint: https:\/\/aksaspace\.com\/mcp/);
+
+    const errMd = formatHealthStatusMarkdown({
+      ok: false,
+      endpoint: "https://aksaspace.com/mcp",
+      hasToken: false,
+      latencyMs: 5000,
+      error: "Request aborted due to timeout",
+      checkedAt: "2026-12-31T03:00:00Z",
+    });
+    assert.match(errMd, /\*\*error\*\* · 5000 ms · token missing/);
+    assert.match(errMd, /Error: Request aborted due to timeout/);
   });
 });

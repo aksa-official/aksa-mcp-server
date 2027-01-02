@@ -34,7 +34,7 @@ import {
 | `timeoutMs` | `AKSA_MCP_TIMEOUT_MS` | `30000` |
 | `maxRetries` | `AKSA_MCP_MAX_RETRIES` | `2` |
 | `retryBaseDelayMs` | `AKSA_MCP_RETRY_BASE_DELAY_MS` | `250` |
-| `userAgent` | — | `aksa-mcp-server/0.2.0` |
+| `userAgent` | — | `aksa-mcp-server/<package version>` (sourced from package.json at runtime) |
 
 ```js
 const client = new AksaMcpClient({

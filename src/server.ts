@@ -2,30 +2,19 @@
  * MCP JSON-RPC 2.0 request dispatcher for the Aksa MCP Server.
  */
 
-import { readFileSync } from "node:fs";
-import { fileURLToPath } from "node:url";
 import { AksaMcpClient, type JsonRpcRequest, type JsonRpcResponse } from "./client.js";
 import type { ConfigOverrides } from "./config.js";
 import { AksaMcpError, createAksaError } from "./errors.js";
 import { getPrompt, listPrompts } from "./prompts.js";
 import { listResources, readResource } from "./resources.js";
 import { ALL_TOOLS, executeTool, toMcpToolDescriptor } from "./tools/index.js";
+import { getPackageVersion } from "./version.js";
+
+export { getPackageVersion } from "./version.js";
 
 export const MCP_PROTOCOL_VERSION = "2024-11-05";
-/**
- * The package's own version, read once from package.json (always shipped with the package). One source of truth:
- * the server used to carry its own literal and drifted a release behind what npm published.
- */
-const PACKAGE_VERSION: string = (() => {
-  try {
-    const pkg = JSON.parse(readFileSync(fileURLToPath(new URL("../package.json", import.meta.url)), "utf8")) as {
-      version?: unknown;
-    };
-    return typeof pkg.version === "string" && pkg.version.length > 0 ? pkg.version : "0.0.0";
-  } catch {
-    return "0.0.0";
-  }
-})();
+
+const PACKAGE_VERSION: string = getPackageVersion();
 
 export const SERVER_INFO = {
   name: "aksa-mcp-server",

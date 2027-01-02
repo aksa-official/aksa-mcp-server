@@ -88,6 +88,18 @@ test('sdk docs contract', async (t) => {
     assert.match(docText, /42/, 'docs/sdk.md should mention the 42-tool surface');
   });
 
+  await t.test('guide does not hardcode a stale User-Agent version literal', () => {
+    assert.doesNotMatch(
+      docText,
+      /aksa-mcp-server\/\d+\.\d+\.\d+/,
+      'docs/sdk.md should describe the package.json-sourced default instead of a pinned version',
+    );
+    assert.match(docText, /package\.json/, 'docs/sdk.md should say the UA default is sourced from package.json');
+    const pkg = JSON.parse(readFileSync(resolve(root, 'package.json'), 'utf8'));
+    assert.equal(typeof aksa.getPackageVersion, 'function');
+    assert.equal(aksa.getPackageVersion(), pkg.version);
+  });
+
   await t.test('examples/sdk-embed.mjs parses as ESM', () => {
     const result = spawnSync(process.execPath, ['--check', examplePath], { encoding: 'utf8' });
     assert.equal(result.status, 0, result.stderr);

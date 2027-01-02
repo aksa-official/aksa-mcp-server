@@ -159,6 +159,7 @@ Aksa MCP exposes **42 total tools** across two scope tiers: **35 default tools**
 | Authentication | [docs/authentication.md](docs/authentication.md) |
 | Tool Scopes | [docs/scopes.md](docs/scopes.md) |
 | Tools Reference | [docs/tools-reference.md](docs/tools-reference.md) |
+| Programmatic SDK | [docs/sdk.md](docs/sdk.md) |
 | Migration Guide | [docs/migration-guide.md](docs/migration-guide.md) |
 | Pagination | [docs/pagination.md](docs/pagination.md) |
 | Rate Limiting | [docs/rate-limiting.md](docs/rate-limiting.md) |

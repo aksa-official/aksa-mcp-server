@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
 import { describe, it } from "node:test";
 import {
   DEFAULT_AKSA_MCP_URL,
@@ -15,6 +16,12 @@ describe("config", () => {
     assert.equal(cfg.timeoutMs, DEFAULT_TIMEOUT_MS);
     assert.equal(cfg.maxRetries, DEFAULT_MAX_RETRIES);
     assert.equal(cfg.token, undefined);
+  });
+
+  it("defaults the User-Agent to aksa-mcp-server/<package.json version>", () => {
+    const pkg = JSON.parse(readFileSync(new URL("../package.json", import.meta.url), "utf8"));
+    const cfg = loadConfig({}, {});
+    assert.equal(cfg.userAgent, `aksa-mcp-server/${pkg.version}`);
   });
 
   it("strips trailing slashes and trims token", () => {

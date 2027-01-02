@@ -5,6 +5,8 @@
  * overrides passed to `loadConfig()`.
  */
 
+import { getPackageVersion } from "./version.js";
+
 export const DEFAULT_AKSA_MCP_URL = "https://aksaspace.com/api/mcp";
 export const DEFAULT_TIMEOUT_MS = 30_000;
 export const DEFAULT_MAX_RETRIES = 2;
@@ -97,7 +99,7 @@ export function loadConfig(
       "AKSA_MCP_RETRY_BASE_DELAY_MS",
     );
 
-  const userAgent = overrides.userAgent ?? "aksa-mcp-server/0.2.0";
+  const userAgent = overrides.userAgent ?? `aksa-mcp-server/${getPackageVersion()}`;
 
   return {
     mcpUrl,

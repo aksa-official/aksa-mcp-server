@@ -33,7 +33,7 @@ describe("cli flag parser", () => {
   });
 
   it("formats help text", () => {
-    const help = formatCliHelp("0.2.0");
+    const help = formatCliHelp("1.2.3");
     assert.match(help, /--transport/);
     assert.match(help, /--base-url/);
   });

@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
 import { describe, it } from "node:test";
 import { formatCliHelp, parseCliArgs } from "../dist/cli.js";
 
@@ -106,8 +107,12 @@ describe("cli edge cases", () => {
   });
 
   it("formats help text with default and custom versions and all documented flags", () => {
+    const pkg = JSON.parse(readFileSync(new URL("../package.json", import.meta.url), "utf8"));
     const defaultHelp = formatCliHelp();
-    assert.match(defaultHelp, /^aksa-mcp-server v0\.2\.0/m);
+    assert.ok(
+      defaultHelp.split("\n").includes(`aksa-mcp-server v${pkg.version}`),
+      `default help header should show the package.json version, got: ${defaultHelp.split("\n")[0]}`,
+    );
     assert.match(defaultHelp, /Usage: aksa-mcp-stdio \[options\]/);
     for (const flag of ["-t, --transport", "--base-url", "--timeout", "--verbose", "-h, --help", "-v, --version"]) {
       assert.ok(defaultHelp.includes(flag), `expected help text to include ${flag}`);

@@ -2,6 +2,8 @@
  * CLI flag parser for Aksa MCP Server (`--transport`, `--base-url`, `--help`, `--version`).
  */
 
+import { getPackageVersion } from "./version.js";
+
 export type TransportMode = "stdio" | "http";
 
 export interface CliOptions {
@@ -75,7 +77,7 @@ export function parseCliArgs(argv: readonly string[]): CliOptions {
   return options;
 }
 
-export function formatCliHelp(version = "0.2.0"): string {
+export function formatCliHelp(version = getPackageVersion()): string {
   return [
     `aksa-mcp-server v${version}`,
     "",
